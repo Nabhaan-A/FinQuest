@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en" class="h-full">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>FinQuest - Gamified Expense Tracker</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              primary: '#2E7D32', // Dollar Bill Green
+              secondary: '#66BB6A', // Lighter Green
+              accent: '#FFC107', // Gold Accent
+              danger: '#EF5350', // Red for expenses
+              warning: '#FFA000', // Amber for warnings
+              background: '#F5F5F5', // Light off-white
+              'background-dark': '#121212', // Near-black
+              card: '#FFFFFF',
+              'card-dark': '#1E1E1E', // Dark charcoal
+              'text-main': '#212121', // Dark text for light mode
+              'text-main-dark': '#E0E0E0', // Light text for dark mode
+              'text-muted': '#757575', // Muted text for light mode
+              'text-muted-dark': '#BDBDBD', // Muted text for dark mode
+            },
+            fontFamily: {
+              sans: ['Inter', 'sans-serif'],
+            },
+          }
+        }
+      }
+    </script>
+    <link rel="stylesheet" href="https://rsms.me/inter/inter.css">
+    <style>
+      @keyframes fadeInDown {
+        from {
+          opacity: 0;
+          transform: translate3d(0, -20px, 0);
+        }
+        to {
+          opacity: 1;
+          transform: translate3d(0, 0, 0);
+        }
+      }
+      .animate-fade-in-down {
+        animation: fadeInDown 0.7s ease-out forwards;
+      }
+      @keyframes pulse-slow {
+        50% {
+          transform: scale(1.03);
+        }
+      }
+      .animate-pulse-slow {
+        animation: pulse-slow 3s infinite cubic-bezier(0.4, 0, 0.6, 1);
+      }
+
+      @keyframes fadeInUp {
+        from {
+          opacity: 0;
+          transform: translate3d(0, 30px, 0);
+        }
+        to {
+          opacity: 1;
+          transform: translate3d(0, 0, 0);
+        }
+      }
+      .animate-fade-in-up {
+        animation: fadeInUp 0.6s ease-out forwards;
+        opacity: 0; /* Start hidden */
+      }
+    </style>
+  <script type="importmap">
+{
+  "imports": {
+    "react/": "https://aistudiocdn.com/react@^19.1.1/",
+    "react": "https://aistudiocdn.com/react@^19.1.1",
+    "react-dom/": "https://aistudiocdn.com/react-dom@^19.1.1/",
+    "@google/genai": "https://aistudiocdn.com/@google/genai@^1.16.0",
+    "recharts": "https://aistudiocdn.com/recharts@^3.1.2"
+  }
+}
+</script>
+<link rel="stylesheet" href="/index.css">
+</head>
+  <body class="bg-background dark:bg-background-dark h-full">
+    <div id="root" class="min-h-full"></div>
+    <script type="module" src="/index.tsx"></script>
+  </body>
+</html>
